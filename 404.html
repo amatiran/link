@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#EEF2FF" />
+  <title>404 | Amatiran</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --ink: #0F172A;
+      --slate: #475569;
+      --border-soft: #CBD5E1;
+      --border-subtle: #E2E8F0;
+      --teal: #14B8A6;
+      --teal-dark: #0F766E;
+      --indigo: #4F46E5;
+      --amber: #F59E0B;
+      --amber-soft: #FEF3C7;
+      --amber-dark: #B45309;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+    }
+
+    body {
+      font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(135deg, #EEF2FF 0%, #F8FAFC 48%, #FFFBEB 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 18px;
+      position: relative;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .dot-grid {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(100, 116, 139, 0.16) 1.5px, transparent 1.5px);
+      background-size: 36px 36px;
+    }
+
+    .orb-teal {
+      position: absolute;
+      width: 520px;
+      height: 520px;
+      top: -120px;
+      left: -120px;
+      background: radial-gradient(circle at center, rgba(153, 246, 228, 0.7) 0%, rgba(153, 246, 228, 0) 70%);
+    }
+
+    .orb-indigo {
+      position: absolute;
+      width: 560px;
+      height: 560px;
+      bottom: -140px;
+      right: -140px;
+      background: radial-gradient(circle at center, rgba(199, 210, 254, 0.68) 0%, rgba(199, 210, 254, 0) 70%);
+    }
+
+    .studio-card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 460px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 28px;
+      box-shadow: 0 24px 60px -18px rgba(15, 23, 42, 0.14);
+      overflow: hidden;
+    }
+
+    .window-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 16px;
+      background: rgba(241, 245, 249, 0.86);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .traffic-lights {
+      display: flex;
+      gap: 7px;
+    }
+
+    .traffic-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+
+    .dot-coral { background: #FB7185; }
+    .dot-amber { background: #FBBF24; }
+    .dot-mint  { background: #34D399; }
+
+    .address-pill {
+      flex: 1;
+      height: 30px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--slate);
+    }
+
+    .card-body {
+      padding: 32px 26px 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .mascot-svg {
+      width: 88px;
+      height: 88px;
+      margin-bottom: 10px;
+    }
+
+    .code-pill {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--amber-soft);
+      color: var(--amber-dark);
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .ribbon {
+      width: 78px;
+      height: 5px;
+      border-radius: 999px;
+      margin: 10px auto 14px;
+      background: linear-gradient(90deg, var(--teal), var(--indigo), var(--amber));
+    }
+
+    p {
+      margin: 0 0 22px;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: var(--slate);
+      max-width: 340px;
+    }
+
+    .home-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 12px 22px;
+      border-radius: 16px;
+      background: var(--ink);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+      box-shadow: 0 10px 22px -8px rgba(15, 23, 42, 0.35);
+      transition: transform 0.16s ease, background-color 0.16s ease;
+    }
+
+    .home-btn:hover {
+      background: var(--teal-dark);
+      transform: translateY(-1px);
+    }
+
+    .home-btn:focus-visible {
+      outline: 2.5px solid var(--indigo);
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true">
+    <div class="orb-teal"></div>
+    <div class="orb-indigo"></div>
+    <div class="dot-grid"></div>
+  </div>
+
+  <main class="studio-card">
+    <header class="window-bar">
+      <div class="traffic-lights" aria-hidden="true">
+        <span class="traffic-dot dot-coral"></span>
+        <span class="traffic-dot dot-amber"></span>
+        <span class="traffic-dot dot-mint"></span>
+      </div>
+      <div class="address-pill">link.amatiran.net / 404</div>
+    </header>
+
+    <div class="card-body">
+      <svg class="mascot-svg" viewBox="0 0 120 120" aria-hidden="true">
+        <defs>
+          <radialGradient id="plush-mint-404" cx="35%" cy="28%" r="68%">
+            <stop offset="0%" stop-color="#5EEAD4" />
+            <stop offset="55%" stop-color="#14B8A6" />
+            <stop offset="100%" stop-color="#0F766E" />
+          </radialGradient>
+          <linearGradient id="plush-coral-404" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FDA4AF" />
+            <stop offset="100%" stop-color="#FB7185" />
+          </linearGradient>
+        </defs>
+        <ellipse cx="60" cy="109" rx="32" ry="7" fill="#0F172A" opacity="0.20" />
+        <g fill="#0F766E">
+          <rect x="30" y="88" width="12" height="16" rx="6" />
+          <rect x="47" y="90" width="11" height="15" rx="5.5" />
+          <rect x="63" y="90" width="11" height="15" rx="5.5" />
+          <rect x="78" y="88" width="12" height="16" rx="6" />
+        </g>
+        <path d="M 60 28 C 58 18, 65 14, 68 10" fill="none" stroke="#0F766E" stroke-width="4.5" stroke-linecap="round" />
+        <circle cx="69" cy="9" r="6.5" fill="url(#plush-coral-404)" />
+        <circle cx="67" cy="7" r="2" fill="#FFFFFF" opacity="0.82" />
+        <ellipse cx="60" cy="63" rx="37" ry="33" fill="url(#plush-mint-404)" />
+        <ellipse cx="48" cy="43" rx="15" ry="7" transform="rotate(-18 48 43)" fill="#FFFFFF" opacity="0.42" />
+        <ellipse cx="32" cy="70" rx="6.5" ry="4" fill="#FDA4AF" opacity="0.72" />
+        <ellipse cx="88" cy="70" rx="6.5" ry="4" fill="#FDA4AF" opacity="0.72" />
+        <rect x="33" y="47" width="54" height="32" rx="16" fill="#0F172A" />
+        <ellipse cx="48" cy="63" rx="7" ry="8.2" fill="#E0F2FE" />
+        <ellipse cx="72" cy="63" rx="7" ry="8.2" fill="#E0F2FE" />
+        <circle cx="52" cy="63" r="3.6" fill="#0284C7" />
+        <circle cx="76" cy="63" r="3.6" fill="#0284C7" />
+        <circle cx="49" cy="60.5" r="2.1" fill="#FFFFFF" />
+        <circle cx="73" cy="60.5" r="2.1" fill="#FFFFFF" />
+      </svg>
+
+      <span class="code-pill">404</span>
+      <h1>Halaman tidak ditemukan</h1>
+      <div class="ribbon" aria-hidden="true"></div>
+      <p>Sepertinya link yang kamu buka belum tersedia atau sudah berpindah.</p>
+
+      <a class="home-btn" href="./">
+        <span>Kembali ke link.amatiran.net</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14"></path>
+          <path d="M12 5l7 7-7 7"></path>
+        </svg>
+      </a>
+    </div>
+  </main>
+</body>
+</html>
